@@ -165,7 +165,7 @@ export const ArticleReaderView: React.FC<ArticleReaderViewProps> = ({
             <div style={{ fontSize: "0.8rem", color: "var(--text-muted)" }}>
               AI Engineer & Governance Architect ·{" "}
               <a
-                href="https://linkedin.com/in/lokesh-repaka"
+                href="https://www.linkedin.com/in/lokeshrepaka/"
                 target="_blank"
                 rel="noreferrer"
                 style={{ color: "var(--gold-bright)", textDecoration: "none" }}

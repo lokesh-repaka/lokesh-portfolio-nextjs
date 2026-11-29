@@ -1,7 +1,7 @@
 import { PortfolioTexts } from "@/types";
 
 export const portfolioTexts: PortfolioTexts = {
-  profilePhoto: "",
+  profilePhoto: "/images/lokesh_profile.jpg",
   heroBadge: "Available for AI Engineering and FDE Roles",
   heroGreeting: "Hello, I am",
   heroName: "LOKESH REPAKA",
@@ -10,7 +10,7 @@ export const portfolioTexts: PortfolioTexts = {
     "AI Engineer with 3+ years of experience transforming document-heavy enterprise workflows into autonomous AI pipelines. Specializing in LangGraph multi-agent architectures, enterprise RAG, and financial reconciliation (AP/AR), I build resilient systems across AWS Bedrock and Azure that eliminate operational bottlenecks and deliver measurable business ROI",
   cardName: "LOKESH REPAKA",
   cardSub: "AI Engineer | Forward Deployed Engineer",
-  linkedinUrl: "https://linkedin.com/in/lokesh-repaka",
+  linkedinUrl: "https://www.linkedin.com/in/lokeshrepaka/",
   githubUrl: "https://github.com/lokesh-repaka",
   emailUrl: "lokeshrepaka4@gmail.com",
   aboutLead:

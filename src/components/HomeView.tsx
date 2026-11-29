@@ -73,7 +73,7 @@ export const HomeView: React.FC<HomeViewProps> = ({
             </span>
             <a
               id="display-linkedinLink"
-              href={texts.linkedinUrl}
+              href={texts.linkedinUrl || "https://www.linkedin.com/in/lokeshrepaka/"}
               target="_blank"
               rel="noreferrer"
               className="social-icon-btn"
@@ -102,24 +102,15 @@ export const HomeView: React.FC<HomeViewProps> = ({
         <div className="hero-photo-wrapper">
           <div className="hero-photo-card">
             <div className="photo-display">
-              {texts.profilePhoto ? (
-                <img
-                  id="userUploadedPhoto"
-                  src={texts.profilePhoto}
-                  alt={texts.heroName}
-                  style={{ width: "100%", height: "100%", objectFit: "cover" }}
-                />
-              ) : (
-                <div className="photo-avatar-placeholder" id="avatarPlaceholder">
-                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.5">
-                    <path
-                      strokeLinecap="round"
-                      strokeLinejoin="round"
-                      d="M15.75 6a3.75 3.75 0 11-7.5 0 3.75 3.75 0 017.5 0zM4.501 20.118a7.5 7.5 0 0114.998 0A17.933 17.933 0 0112 21.75c-2.676 0-5.216-.584-7.499-1.632z"
-                    />
-                  </svg>
-                </div>
-              )}
+              <img
+                id="userUploadedPhoto"
+                src={texts.profilePhoto || "/images/lokesh_profile.jpg"}
+                alt={texts.heroName}
+                style={{ width: "100%", height: "100%", objectFit: "cover" }}
+                onError={(e) => {
+                  (e.currentTarget as HTMLImageElement).src = "/images/lokesh_profile.jpg";
+                }}
+              />
             </div>
 
             <div className="hero-photo-name" id="display-cardName">

@@ -197,7 +197,7 @@ export const AdminView: React.FC<AdminViewProps> = ({
   const [password, setPassword] = useState("");
 
   // Hero state
-  const [profilePhoto, setProfilePhoto] = useState(texts.profilePhoto || "");
+  const [profilePhoto, setProfilePhoto] = useState(texts.profilePhoto || "/images/lokesh_profile.jpg");
   const photoInputRef = useRef<HTMLInputElement>(null);
 
   // Skills states
@@ -256,7 +256,7 @@ export const AdminView: React.FC<AdminViewProps> = ({
 
   // Sync texts to form and profilePhoto
   useEffect(() => {
-    setProfilePhoto(texts.profilePhoto || "");
+    setProfilePhoto(texts.profilePhoto || "/images/lokesh_profile.jpg");
     if (typeof document !== "undefined") {
       const setVal = (id: string, val: string) => {
         const el = document.getElementById(id) as HTMLInputElement | HTMLTextAreaElement | null;
@@ -406,7 +406,7 @@ export const AdminView: React.FC<AdminViewProps> = ({
     const getVal = (id: string) => (document.getElementById(id) as HTMLInputElement)?.value || "";
     const updated: PortfolioTexts = {
       ...texts,
-      profilePhoto: profilePhoto || texts.profilePhoto || "",
+      profilePhoto: profilePhoto || texts.profilePhoto || "/images/lokesh_profile.jpg",
       heroName: getVal("formHeroName"),
       heroRole: getVal("formHeroRole"),
       heroGreeting: getVal("formHeroGreeting"),

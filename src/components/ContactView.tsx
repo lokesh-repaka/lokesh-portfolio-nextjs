@@ -39,7 +39,7 @@ export const ContactView: React.FC<ContactViewProps> = ({
           </a>
           <a
             id="display-contactLinkedinLink"
-            href={texts.linkedinUrl}
+            href={texts.linkedinUrl || "https://www.linkedin.com/in/lokeshrepaka/"}
             target="_blank"
             rel="noreferrer"
             className="contact-btn-item"

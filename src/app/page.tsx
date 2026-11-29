@@ -32,7 +32,7 @@ import {
 } from "@/types";
 import { fetchGitHubBlogs } from "@/lib/github-blogs";
 
-const STORAGE_KEY = "lokesh_portfolio_data_v7";
+const STORAGE_KEY = "lokesh_portfolio_data_v8";
 
 export default function Page() {
   const [activeView, setActiveView] = useState<string>("home");
@@ -187,7 +187,7 @@ export default function Page() {
   useEffect(() => {
     if (typeof window !== "undefined") {
       // 1. Invalidate stale cache keys from previous versions
-      ["lokesh_portfolio_data_v1", "lokesh_portfolio_data_v2", "lokesh_portfolio_data_v3", "lokesh_portfolio_data_v4", "lokesh_portfolio_data_v5", "lokesh_portfolio_data_v6"].forEach((k) => {
+      ["lokesh_portfolio_data_v1", "lokesh_portfolio_data_v2", "lokesh_portfolio_data_v3", "lokesh_portfolio_data_v4", "lokesh_portfolio_data_v5", "lokesh_portfolio_data_v6", "lokesh_portfolio_data_v7"].forEach((k) => {
         try { localStorage.removeItem(k); } catch (_) {}
       });
 
@@ -196,7 +196,19 @@ export default function Page() {
         const saved = localStorage.getItem(STORAGE_KEY);
         if (saved) {
           const parsed = JSON.parse(saved);
-          if (parsed.texts) setTexts((prev) => ({ ...prev, ...parsed.texts }));
+          if (parsed.texts) {
+            const mergedTexts = { ...portfolioTexts, ...parsed.texts };
+            // Ensure permanent profile photo and correct LinkedIn URL are preserved
+            if (!mergedTexts.profilePhoto || mergedTexts.profilePhoto.trim() === "" || mergedTexts.profilePhoto.startsWith("data:")) {
+              mergedTexts.profilePhoto = portfolioTexts.profilePhoto;
+            }
+            if (!mergedTexts.linkedinUrl || mergedTexts.linkedinUrl.includes("lokesh-repaka")) {
+              mergedTexts.linkedinUrl = portfolioTexts.linkedinUrl;
+            }
+            setTexts(mergedTexts);
+          } else {
+            setTexts(portfolioTexts);
+          }
           if (parsed.skillCategories && Array.isArray(parsed.skillCategories)) {
             setSkillCategoriesList(parsed.skillCategories);
           }
