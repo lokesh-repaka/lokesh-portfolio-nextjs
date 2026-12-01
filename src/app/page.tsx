@@ -32,7 +32,7 @@ import {
 } from "@/types";
 import { fetchGitHubBlogs } from "@/lib/github-blogs";
 
-const STORAGE_KEY = "lokesh_portfolio_data_v10";
+const STORAGE_KEY = "lokesh_portfolio_data_v11";
 
 export default function Page() {
   const [activeView, setActiveView] = useState<string>("home");
@@ -187,7 +187,7 @@ export default function Page() {
   useEffect(() => {
     if (typeof window !== "undefined") {
       // 1. Invalidate stale cache keys from previous versions
-      ["lokesh_portfolio_data_v1", "lokesh_portfolio_data_v2", "lokesh_portfolio_data_v3", "lokesh_portfolio_data_v4", "lokesh_portfolio_data_v5", "lokesh_portfolio_data_v6", "lokesh_portfolio_data_v7", "lokesh_portfolio_data_v8", "lokesh_portfolio_data_v9"].forEach((k) => {
+      ["lokesh_portfolio_data_v1", "lokesh_portfolio_data_v2", "lokesh_portfolio_data_v3", "lokesh_portfolio_data_v4", "lokesh_portfolio_data_v5", "lokesh_portfolio_data_v6", "lokesh_portfolio_data_v7", "lokesh_portfolio_data_v8", "lokesh_portfolio_data_v9", "lokesh_portfolio_data_v10"].forEach((k) => {
         try { localStorage.removeItem(k); } catch (_) {}
       });
 
@@ -238,7 +238,12 @@ export default function Page() {
             const missingBlogs = initialBlogs.filter(
               (ib) => !parsedBlogKeys.has(ib.githubSlug || ib.id)
             );
-            setBlogsList([...missingBlogs, ...parsed.blogs]);
+            const merged = [...parsed.blogs, ...missingBlogs].sort((a, b) =>
+              (a.githubSlug || a.id).localeCompare(b.githubSlug || b.id, undefined, {
+                numeric: true,
+              })
+            );
+            setBlogsList(merged);
           } else {
             setBlogsList(initialBlogs);
           }

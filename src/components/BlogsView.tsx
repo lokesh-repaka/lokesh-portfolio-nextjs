@@ -159,28 +159,74 @@ export const BlogsView: React.FC<BlogsViewProps> = ({
           </button>
         </div>
       ) : (
-        <div className="blogs-grid" id="blogsGrid">
-          {filteredBlogs.map((b) => {
+        <div
+          className="blogs-grid"
+          id="blogsGrid"
+          style={{
+            display: "grid",
+            gridTemplateColumns: "repeat(auto-fill, minmax(290px, 1fr))",
+            gap: "1.25rem",
+            maxWidth: "1200px",
+            margin: "0 auto",
+            alignItems: "stretch",
+          }}
+        >
+          {filteredBlogs.map((b, index) => {
+            const slugSource = b.githubSlug || b.id || "";
+            const numMatch = slugSource.match(/^(\d+)/);
+            const articleNum = numMatch
+              ? numMatch[1].padStart(2, "0")
+              : String(index + 1).padStart(2, "0");
+
             return (
               <div
                 key={b.id}
                 className="gold-project-card clickable-card"
                 data-category={b.category}
-                style={{ cursor: "pointer", position: "relative" }}
+                style={{
+                  cursor: "pointer",
+                  position: "relative",
+                  display: "flex",
+                  flexDirection: "column",
+                  minHeight: "unset",
+                  borderRadius: "14px",
+                  overflow: "hidden",
+                }}
                 onClick={() => onSelectBlog(b.id)}
               >
+                {/* Article Number Badge (Top-Left) */}
+                <div
+                  style={{
+                    position: "absolute",
+                    top: "10px",
+                    left: "10px",
+                    background: "linear-gradient(135deg, #eab308, #ca8a04)",
+                    color: "#080b11",
+                    fontSize: "0.68rem",
+                    fontWeight: 800,
+                    letterSpacing: "0.06em",
+                    padding: "0.22rem 0.6rem",
+                    borderRadius: "9999px",
+                    zIndex: 2,
+                    boxShadow: "0 2px 8px rgba(0,0,0,0.45)",
+                  }}
+                >
+                  ARTICLE #{articleNum}
+                </div>
+
+                {/* Read-Time Badge (Top-Right) */}
                 {b.badge && (
                   <div
                     style={{
                       position: "absolute",
-                      top: "12px",
-                      right: "12px",
-                      background: "rgba(8,11,17,0.85)",
+                      top: "10px",
+                      right: "10px",
+                      background: "rgba(8,11,17,0.88)",
                       border: "1px solid rgba(234,179,8,0.4)",
                       color: "var(--gold-bright)",
-                      fontSize: "0.72rem",
+                      fontSize: "0.65rem",
                       fontWeight: 700,
-                      padding: "0.25rem 0.65rem",
+                      padding: "0.2rem 0.55rem",
                       borderRadius: "9999px",
                       zIndex: 2,
                     }}
@@ -189,7 +235,10 @@ export const BlogsView: React.FC<BlogsViewProps> = ({
                   </div>
                 )}
 
-                <div className="card-image-box">
+                <div
+                  className="card-image-box"
+                  style={{ height: "145px", minHeight: "145px", maxHeight: "145px" }}
+                >
                   {b.img ? (
                     <img
                       src={b.img}
@@ -207,22 +256,104 @@ export const BlogsView: React.FC<BlogsViewProps> = ({
                   )}
                 </div>
 
-                <div className="card-bottom-bar">
-                  <div className="card-category-label">
-                    {(b.category || "ARTICLE").toUpperCase()}
+                <div
+                  className="card-bottom-bar"
+                  style={{
+                    padding: "0.95rem 1.05rem 1rem",
+                    display: "flex",
+                    flexDirection: "column",
+                    flex: 1,
+                    textAlign: "left",
+                  }}
+                >
+                  <div
+                    style={{
+                      display: "flex",
+                      justifyContent: "space-between",
+                      alignItems: "center",
+                      marginBottom: "0.35rem",
+                    }}
+                  >
+                    <span
+                      className="card-category-label"
+                      style={{ fontSize: "0.66rem", marginBottom: 0 }}
+                    >
+                      {(b.category || "ARTICLE").toUpperCase()}
+                    </span>
+                    {b.date && (
+                      <span style={{ fontSize: "0.68rem", color: "var(--text-dim)" }}>
+                        {b.date}
+                      </span>
+                    )}
                   </div>
-                  <h3 className="card-main-title">{b.title}</h3>
-                  <p className="card-desc">{b.desc}</p>
-                  <div className="card-tags" style={{ margin: "0.6rem 0 0.8rem" }}>
+
+                  <h3
+                    className="card-main-title"
+                    style={{
+                      fontSize: "0.96rem",
+                      lineHeight: 1.35,
+                      marginBottom: "0.45rem",
+                      textAlign: "left",
+                      display: "-webkit-box",
+                      WebkitLineClamp: 3,
+                      WebkitBoxOrient: "vertical",
+                      overflow: "hidden",
+                    }}
+                  >
+                    {b.title}
+                  </h3>
+
+                  <p
+                    className="card-desc"
+                    style={{
+                      fontSize: "0.78rem",
+                      lineHeight: 1.48,
+                      marginBottom: "0.65rem",
+                      textAlign: "left",
+                      display: "-webkit-box",
+                      WebkitLineClamp: 2,
+                      WebkitBoxOrient: "vertical",
+                      overflow: "hidden",
+                    }}
+                  >
+                    {b.desc}
+                  </p>
+
+                  <div
+                    className="card-tags"
+                    style={{
+                      margin: "0 0 0.75rem",
+                      justifyContent: "flex-start",
+                      gap: "0.35rem",
+                    }}
+                  >
                     {b.tags &&
-                      b.tags.map((t, idx) => (
-                        <span key={idx} className="card-tag">
+                      b.tags.slice(0, 4).map((t, idx) => (
+                        <span
+                          key={idx}
+                          className="card-tag"
+                          style={{ fontSize: "0.66rem", padding: "0.18rem 0.48rem" }}
+                        >
                           {t}
                         </span>
                       ))}
                   </div>
-                  <div className="card-links-row">
-                    <span className="card-link-item read-link">Read Full Analysis →</span>
+
+                  <div
+                    className="card-links-row"
+                    style={{
+                      marginTop: "auto",
+                      paddingTop: "0.55rem",
+                      borderTop: "1px solid rgba(234,179,8,0.12)",
+                      justifyContent: "flex-start",
+                    }}
+                  >
+                    <span
+                      className="card-link-item read-link"
+                      style={{ fontSize: "0.78rem" }}
+                    >
+                      Read Article #{articleNum} →
+                    </span>
                   </div>
                 </div>
               </div>

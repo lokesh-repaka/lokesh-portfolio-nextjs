@@ -84,7 +84,7 @@ export async function fetchGitHubBlogs(): Promise<Blog[]> {
 
     const articleDirs = items
       .filter((item) => item.type === "dir" && !item.name.startsWith("."))
-      .sort((a, b) => b.name.localeCompare(a.name));
+      .sort((a, b) => a.name.localeCompare(b.name, undefined, { numeric: true }));
 
     const fetchedBlogs = await Promise.all(
       articleDirs.map(async (dir): Promise<Blog | null> => {
