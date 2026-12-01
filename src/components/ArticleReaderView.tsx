@@ -44,7 +44,7 @@ export const ArticleReaderView: React.FC<ArticleReaderViewProps> = ({
 
           const baseImgUrl = `${GITHUB_RAW_BASE}/articles/${article.githubSlug || article.id}/`;
           const fixedMarkdown = markdown.replace(
-            /!\[([^\]]*)\]\((images\/[^)]+)\)/g,
+            /!\[([^\]]*)\]\((?:\.\/)?(images\/[^)]+)\)/g,
             (_, alt, path) => `![${alt}](${baseImgUrl}${path})`
           );
 

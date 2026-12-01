@@ -9,6 +9,26 @@ export const blogCategories: BlogCategory[] = [
 
 export const initialBlogs: Blog[] = [
   {
+    id: "02-agent-identity-governance-spiffe-spire",
+    title:
+      "Agent Identity Governance with SPIFFE & SPIRE: Cryptographic Identity, Attestation, and mTLS for Multi-Agent AI Systems",
+    category: "governance",
+    badge: "🆕 NEW · 24 MIN READ",
+    date: "Dec 2026",
+    desc: "A deep-dive continuation of our AI Governance series: solving the multi-agent authentication problem, mastering SPIFFE Trust Domains and short-lived SVIDs, isolating logical agents into workloads, and stopping agent impersonation hands-on with LangGraph, Docker, and Mutual TLS.",
+    tags: [
+      "SPIFFE/SPIRE",
+      "mTLS",
+      "AI Governance",
+      "LangGraph",
+      "Zero Trust",
+    ],
+    img: "https://raw.githubusercontent.com/lokesh-repaka/articles/main/articles/02-agent-identity-governance-spiffe-spire/images/multi_agent_identity_problem.jpg",
+    githubSlug: "02-agent-identity-governance-spiffe-spire",
+    githubRaw:
+      "https://raw.githubusercontent.com/lokesh-repaka/articles/main/articles/02-agent-identity-governance-spiffe-spire/README.md",
+  },
+  {
     id: "b1",
     title:
       'The Missing Guardrail in AI: Why "Prompt Rules" Won\'t Save You and How Identity Governance Protects Production',

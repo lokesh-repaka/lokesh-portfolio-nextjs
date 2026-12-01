@@ -32,7 +32,7 @@ import {
 } from "@/types";
 import { fetchGitHubBlogs } from "@/lib/github-blogs";
 
-const STORAGE_KEY = "lokesh_portfolio_data_v9";
+const STORAGE_KEY = "lokesh_portfolio_data_v10";
 
 export default function Page() {
   const [activeView, setActiveView] = useState<string>("home");
@@ -187,7 +187,7 @@ export default function Page() {
   useEffect(() => {
     if (typeof window !== "undefined") {
       // 1. Invalidate stale cache keys from previous versions
-      ["lokesh_portfolio_data_v1", "lokesh_portfolio_data_v2", "lokesh_portfolio_data_v3", "lokesh_portfolio_data_v4", "lokesh_portfolio_data_v5", "lokesh_portfolio_data_v6", "lokesh_portfolio_data_v7", "lokesh_portfolio_data_v8"].forEach((k) => {
+      ["lokesh_portfolio_data_v1", "lokesh_portfolio_data_v2", "lokesh_portfolio_data_v3", "lokesh_portfolio_data_v4", "lokesh_portfolio_data_v5", "lokesh_portfolio_data_v6", "lokesh_portfolio_data_v7", "lokesh_portfolio_data_v8", "lokesh_portfolio_data_v9"].forEach((k) => {
         try { localStorage.removeItem(k); } catch (_) {}
       });
 
@@ -231,13 +231,16 @@ export default function Page() {
             const validCats = parsed.blogCategories.filter((c: BlogCategory) => c.id === "governance");
             setBlogCategoriesList(validCats.length > 0 ? validCats : defaultBlogCats);
           }
-          if (parsed.blogs && Array.isArray(parsed.blogs)) {
-            const valid = parsed.blogs.filter((b: Blog) =>
-              b.id === "b1" ||
-              b.githubSlug === "01-ai-and-identity-governance" ||
-              b.title.toLowerCase().includes("missing guardrail")
+          if (parsed.blogs && Array.isArray(parsed.blogs) && parsed.blogs.length > 0) {
+            const parsedBlogKeys = new Set(
+              parsed.blogs.map((b: Blog) => b.githubSlug || b.id)
             );
-            setBlogsList(valid.length > 0 ? valid : initialBlogs);
+            const missingBlogs = initialBlogs.filter(
+              (ib) => !parsedBlogKeys.has(ib.githubSlug || ib.id)
+            );
+            setBlogsList([...missingBlogs, ...parsed.blogs]);
+          } else {
+            setBlogsList(initialBlogs);
           }
           if (parsed.resume) {
             const parsedProjIds = new Set(
