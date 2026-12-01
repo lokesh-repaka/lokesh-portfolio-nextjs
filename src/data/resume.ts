@@ -52,6 +52,15 @@ export const resumeData: ResumeData = {
   ],
   "projects": [
     {
+      "id": "rp_nexora",
+      "title": "NEXORA — The Autonomous Enterprise Operating System",
+      "bullets": [
+        "Architected a dual-loop autonomous enterprise operations and agentic DevOps platform built with FastAPI, a 12-node LangGraph orchestrator (RedisSaver checkpointing), 4-scope enterprise memory, and a Next.js 15 Operations Control Center (OCC) with live SSE streaming and split-pane HITL approval workflows.",
+        "Engineered citation-grounded Hybrid RAG (BM25 + pgvector + Reciprocal Rank Fusion) with strict [DocID:Section] provenance and KNOWLEDGE_GAP blocking, paired with deterministic pure-Python Decimal ICP scoring (zero LLM math) and mandatory HITL escalation for ACV > $25,000, high urgency, or low confidence.",
+        "Enforced enterprise security and delivery reliability with prompt-injection quarantine, PII/secret masking, 4-role JWT RBAC with anti-replay audit logs, multi-cloud Terraform CI/CD (AWS/Azure/GCP), and 100% offline verification across 478 tests (92.3% coverage) and 6/6 CI evaluation thresholds (0% hallucination rate, 100% HITL recall)."
+      ]
+    },
+    {
       "id": "rp_nova",
       "title": "NovaEnterprise — Enterprise Knowledge & Decision Intelligence Platform",
       "bullets": [

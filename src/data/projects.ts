@@ -17,6 +17,25 @@ export const projectCategories: ProjectCategory[] = [
 
 export const projects: Project[] = [
   {
+    "id": "nexora_enterprise_os",
+    "title": "NEXORA — The Autonomous Enterprise Operating System",
+    "category": "agents",
+    "desc": "Production-grade Autonomous Enterprise Operating System and Agentic DevOps Platform engineered with FastAPI, a 12-node LangGraph StateGraph orchestrator, Hybrid RAG (BM25 + pgvector + RRF), 4-scope enterprise memory, and a Next.js 15 Operations Control Center (OCC). Operates across two unified loops—Autonomous Business Operations and Multi-Cloud Agentic DevOps (AWS/Azure/GCP Terraform)—while enforcing strict deterministic governance: pure-Python Decimal ICP scoring with zero LLM financial math, prompt-injection quarantine, 4-role JWT RBAC, anti-replay HITL approval gates for ACV > $25K, and citation-grounded responses verified by 478 automated tests (92.3% coverage) and 6/6 passing CI evaluation gates.",
+    "tags": [
+      "LangGraph (12 Nodes)",
+      "FastAPI",
+      "Next.js 15",
+      "Hybrid RAG (pgvector)",
+      "Redis",
+      "Terraform",
+      "RBAC & HITL",
+      "Docker"
+    ],
+    "url": "https://github.com/lokesh-repaka/nexora-enterprise-os",
+    "liveUrl": "https://nexora-enterprise-os-mu.vercel.app",
+    "theme": "purple"
+  },
+  {
     "id": "nova_enterprise",
     "title": "NovaEnterprise — Enterprise Knowledge & Decision Intelligence Platform",
     "category": "rag",
