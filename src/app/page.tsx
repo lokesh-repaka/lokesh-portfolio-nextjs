@@ -1,6 +1,6 @@
 "use client";
 
-import React, { useState, useEffect, useCallback } from "react";
+import React, { useState, useEffect, useCallback, useRef } from "react";
 import { Header } from "@/components/Header";
 import { HomeView } from "@/components/HomeView";
 import { AboutView } from "@/components/AboutView";
@@ -49,6 +49,36 @@ export default function Page() {
 
   const [currentArticleId, setCurrentArticleId] = useState<string>("b1");
   const [modalProject, setModalProject] = useState<Project | null>(null);
+  const lastTrackedRef = useRef<string>("");
+
+  // Invisible visitor analytics beacon (ignores admin panel)
+  useEffect(() => {
+    if (typeof window === "undefined" || activeView === "admin") return;
+    const trackKey =
+      activeView === "article-reader" ? `article:${currentArticleId}` : activeView;
+    if (lastTrackedRef.current === trackKey) return;
+    lastTrackedRef.current = trackKey;
+
+    try {
+      let visitorId = localStorage.getItem("lokesh_visitor_id");
+      if (!visitorId) {
+        visitorId = `${Date.now().toString(36)}-${Math.random().toString(36).slice(2, 10)}`;
+        localStorage.setItem("lokesh_visitor_id", visitorId);
+      }
+      fetch("/api/analytics", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({
+          section: trackKey,
+          referrer: document.referrer || "",
+          visitorId,
+        }),
+        keepalive: true,
+      }).catch(() => {});
+    } catch {
+      // Never block UI if analytics fails
+    }
+  }, [activeView, currentArticleId]);
 
   // Toast state
   const [toast, setToast] = useState<{ show: boolean; message: string; icon: string }>({

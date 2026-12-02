@@ -1,6 +1,7 @@
 "use client";
 
 import React, { useState, useEffect, useRef } from "react";
+import { AnalyticsPanel } from "@/components/AnalyticsPanel";
 import {
   PortfolioTexts,
   Skill,
@@ -192,7 +193,7 @@ export const AdminView: React.FC<AdminViewProps> = ({
   onShowToast,
 }) => {
   const [isLoggedIn, setIsLoggedIn] = useState(false);
-  const [activeTab, setActiveTab] = useState("hero");
+  const [activeTab, setActiveTab] = useState("analytics");
   const [username, setUsername] = useState("");
   const [password, setPassword] = useState("");
 
@@ -1029,6 +1030,12 @@ export const AdminView: React.FC<AdminViewProps> = ({
             {/* Sidebar Tabs */}
             <div className="admin-dash-sidebar">
               <button
+                className={`admin-tab-btn ${activeTab === "analytics" ? "active" : ""}`}
+                onClick={() => setActiveTab("analytics")}
+              >
+                <span>📊</span> Visitor Analytics
+              </button>
+              <button
                 className={`admin-tab-btn ${activeTab === "hero" ? "active" : ""}`}
                 onClick={() => setActiveTab("hero")}
               >
@@ -1068,6 +1075,12 @@ export const AdminView: React.FC<AdminViewProps> = ({
 
             {/* Tab Content Area */}
             <div className="admin-tab-content-panel">
+              {/* PANEL 0: VISITOR ANALYTICS */}
+              <AnalyticsPanel
+                isActive={isActive && isLoggedIn && activeTab === "analytics"}
+                onShowToast={onShowToast}
+              />
+
               {/* PANEL 1: HERO & PROFILE */}
               <div
                 id="panel-hero"
