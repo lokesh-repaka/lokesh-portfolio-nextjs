@@ -21,22 +21,36 @@ export const BlogsView: React.FC<BlogsViewProps> = ({
 
   const getShortCardHeading = (b: Blog): string => {
     const rawTitle = (b.title || "").trim();
-    // 1. Take part before ":" or "—"
-    let short = rawTitle.split(/[:—–]/)[0].trim();
-    // 2. Strip trailing " for AI...", " with ...", " using ...", " in ..."
-    short = short
-      .replace(/\s+(?:for\s+ai|with|using|via)\b.*$/i, "")
-      .trim();
+    const slug = (b.githubSlug || b.id || "").toLowerCase();
 
-    // 3. Special case for very generic intro titles like "The Missing Guardrail in AI"
-    if (/missing guardrail/i.test(short)) {
+    // Explicit clean overrides for known series titles
+    if (/missing guardrail/i.test(rawTitle) || slug.includes("01-ai-and-identity")) {
       return "AI & Identity Governance";
     }
+    if (/model governance/i.test(rawTitle) || slug.includes("model-governance")) {
+      return "Model Governance";
+    }
+    if (/agent runtime/i.test(rawTitle) || slug.includes("agent-runtime")) {
+      return "Agent Runtime Governance";
+    }
 
-    // 4. If still long (> 28 chars), keep first 3 words cleanly
-    if (short.length > 28) {
-      const words = short.split(/\s+/);
-      short = words.slice(0, 3).join(" ");
+    // 1. Take part before ":" or "—"
+    let short = rawTitle.split(/[:—–]/)[0].trim();
+    // 2. Strip trailing " for ...", " with ...", " using ...", " via ..."
+    short = short
+      .replace(/\s+(?:for|with|using|via)\b.*$/i, "")
+      .trim();
+
+    // 3. If still long (> 30 chars), keep first 3 words and strip any dangling connector
+    if (short.length > 30) {
+      const words = short.split(/\s+/).slice(0, 3);
+      while (
+        words.length > 1 &&
+        /^(?:&|and|for|of|in|to|with|on|the|a|an)$/i.test(words[words.length - 1])
+      ) {
+        words.pop();
+      }
+      short = words.join(" ");
     }
 
     return short || "AI Engineering";

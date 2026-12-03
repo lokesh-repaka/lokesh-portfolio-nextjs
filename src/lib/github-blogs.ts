@@ -11,6 +11,16 @@ function inferTags(slug: string, title: string, markdown: string): string[] {
   const primary = `${slug} ${title}`.toLowerCase();
   const secondary = markdown.slice(0, 1500).toLowerCase();
   const candidates: Array<[string, string]> = [
+    ["model governance", "Model Governance"],
+    ["canary", "Canary & Shadowing"],
+    ["evaluating", "LLM Evaluation"],
+    ["mlflow", "MLflow"],
+    ["agent runtime", "Agent Runtime"],
+    ["finops", "FinOps Budgets"],
+    ["mcp", "MCP / A2A"],
+    ["sandboxing", "Sandboxing"],
+    ["guardrails", "Guardrails"],
+    ["kill switch", "Kill Switches"],
     ["openmetadata", "OpenMetadata"],
     ["data governance", "Data Governance"],
     ["lineage", "Data Lineage"],
