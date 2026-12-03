@@ -19,6 +19,29 @@ export const BlogsView: React.FC<BlogsViewProps> = ({
   const [activeCategory, setActiveCategory] = useState<string>("all");
   const [searchQuery, setSearchQuery] = useState<string>("");
 
+  const getShortCardHeading = (b: Blog): string => {
+    const rawTitle = (b.title || "").trim();
+    // 1. Take part before ":" or "—"
+    let short = rawTitle.split(/[:—–]/)[0].trim();
+    // 2. Strip trailing " for AI...", " with ...", " using ...", " in ..."
+    short = short
+      .replace(/\s+(?:for\s+ai|with|using|via)\b.*$/i, "")
+      .trim();
+
+    // 3. Special case for very generic intro titles like "The Missing Guardrail in AI"
+    if (/missing guardrail/i.test(short)) {
+      return "AI & Identity Governance";
+    }
+
+    // 4. If still long (> 28 chars), keep first 3 words cleanly
+    if (short.length > 28) {
+      const words = short.split(/\s+/);
+      short = words.slice(0, 3).join(" ");
+    }
+
+    return short || "AI Engineering";
+  };
+
   const filteredBlogs = blogs.filter((b) => {
     const matchesCategory = activeCategory === "all" || b.category === activeCategory;
     const q = searchQuery.trim().toLowerCase();
@@ -194,66 +217,95 @@ export const BlogsView: React.FC<BlogsViewProps> = ({
                 }}
                 onClick={() => onSelectBlog(b.id)}
               >
-                {/* Article Number Badge (Top-Left) */}
+                {/* Sleek Golden Topic Banner (Cover diagrams appear inside the article when opened) */}
                 <div
                   style={{
-                    position: "absolute",
-                    top: "10px",
-                    left: "10px",
-                    background: "linear-gradient(135deg, #eab308, #ca8a04)",
-                    color: "#080b11",
-                    fontSize: "0.68rem",
-                    fontWeight: 800,
-                    letterSpacing: "0.06em",
-                    padding: "0.22rem 0.6rem",
-                    borderRadius: "9999px",
-                    zIndex: 2,
-                    boxShadow: "0 2px 8px rgba(0,0,0,0.45)",
+                    height: "136px",
+                    minHeight: "136px",
+                    padding: "12px 14px",
+                    background:
+                      "radial-gradient(circle at 50% 60%, rgba(234, 179, 8, 0.16) 0%, rgba(15, 23, 42, 0.92) 65%, #070b14 100%)",
+                    borderBottom: "1px solid rgba(234, 179, 8, 0.22)",
+                    display: "flex",
+                    flexDirection: "column",
+                    justifyContent: "space-between",
+                    position: "relative",
+                    overflow: "hidden",
                   }}
                 >
-                  ARTICLE #{articleNum}
-                </div>
-
-                {/* Read-Time Badge (Top-Right) */}
-                {b.badge && (
+                  {/* Top Pill Row: Article Number & Read Time */}
                   <div
                     style={{
-                      position: "absolute",
-                      top: "10px",
-                      right: "10px",
-                      background: "rgba(8,11,17,0.88)",
-                      border: "1px solid rgba(234,179,8,0.4)",
-                      color: "var(--gold-bright)",
-                      fontSize: "0.65rem",
-                      fontWeight: 700,
-                      padding: "0.2rem 0.55rem",
-                      borderRadius: "9999px",
+                      display: "flex",
+                      justifyContent: "space-between",
+                      alignItems: "center",
+                      gap: "0.5rem",
                       zIndex: 2,
                     }}
                   >
-                    {b.badge}
-                  </div>
-                )}
-
-                <div
-                  className="card-image-box"
-                  style={{ height: "145px", minHeight: "145px", maxHeight: "145px" }}
-                >
-                  {b.img ? (
-                    <img
-                      src={b.img}
-                      alt={b.title}
-                      style={{ width: "100%", height: "100%", objectFit: "cover" }}
-                      onError={(e) => {
-                        (e.currentTarget as HTMLImageElement).src =
-                          "https://raw.githubusercontent.com/lokesh-repaka/articles/main/articles/01-ai-and-identity-governance/images/ai_governance_safety_highway.jpg";
+                    <div
+                      style={{
+                        background: "linear-gradient(135deg, #eab308, #ca8a04)",
+                        color: "#080b11",
+                        fontSize: "0.66rem",
+                        fontWeight: 800,
+                        letterSpacing: "0.06em",
+                        padding: "0.2rem 0.58rem",
+                        borderRadius: "9999px",
+                        boxShadow: "0 2px 8px rgba(0,0,0,0.35)",
+                        whiteSpace: "nowrap",
                       }}
-                    />
-                  ) : (
-                    <div className="card-img-placeholder">
-                      <span>✍️</span>
+                    >
+                      ARTICLE #{articleNum}
                     </div>
-                  )}
+
+                    {b.badge && (
+                      <div
+                        style={{
+                          background: "rgba(8,11,17,0.85)",
+                          border: "1px solid rgba(234,179,8,0.35)",
+                          color: "var(--gold-bright)",
+                          fontSize: "0.63rem",
+                          fontWeight: 700,
+                          padding: "0.18rem 0.52rem",
+                          borderRadius: "9999px",
+                          whiteSpace: "nowrap",
+                        }}
+                      >
+                        {b.badge}
+                      </div>
+                    )}
+                  </div>
+
+                  {/* Center Golden Topic Heading */}
+                  <div
+                    style={{
+                      flex: 1,
+                      display: "flex",
+                      alignItems: "center",
+                      justifyContent: "center",
+                      textAlign: "center",
+                      padding: "0.25rem 0.5rem 0.1rem",
+                      zIndex: 2,
+                    }}
+                  >
+                    <div
+                      style={{
+                        fontFamily: "'Cinzel', Georgia, serif",
+                        fontSize: "1.18rem",
+                        fontWeight: 800,
+                        letterSpacing: "0.06em",
+                        textTransform: "uppercase",
+                        background: "linear-gradient(180deg, #fef08a 0%, #eab308 55%, #ca8a04 100%)",
+                        WebkitBackgroundClip: "text",
+                        WebkitTextFillColor: "transparent",
+                        lineHeight: 1.25,
+                        filter: "drop-shadow(0 2px 10px rgba(234, 179, 8, 0.25))",
+                      }}
+                    >
+                      {getShortCardHeading(b)}
+                    </div>
+                  </div>
                 </div>
 
                 <div

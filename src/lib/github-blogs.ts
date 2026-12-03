@@ -8,16 +8,26 @@ export const GITHUB_RAW_BASE = `https://raw.githubusercontent.com/${GITHUB_USER}
 export const GITHUB_API_BASE = `https://api.github.com/repos/${GITHUB_USER}/${GITHUB_REPO}`;
 
 function inferTags(slug: string, title: string, markdown: string): string[] {
-  const haystack = `${slug} ${title} ${markdown.slice(0, 1500)}`.toLowerCase();
+  const primary = `${slug} ${title}`.toLowerCase();
+  const secondary = markdown.slice(0, 1500).toLowerCase();
   const candidates: Array<[string, string]> = [
-    ["ai governance", "AI Governance"],
+    ["openmetadata", "OpenMetadata"],
+    ["data governance", "Data Governance"],
+    ["lineage", "Data Lineage"],
+    ["pii", "PII Classification"],
+    ["data quality", "Data Quality"],
+    ["vault", "HashiCorp Vault"],
+    ["secrets", "Secrets Governance"],
+    ["openfga", "OpenFGA"],
+    ["authorization", "Authorization"],
+    ["policy governance", "Policy Governance"],
+    ["opa", "OPA Rego"],
     ["spiffe", "SPIFFE/SPIRE"],
     ["spire", "SPIFFE/SPIRE"],
     ["mtls", "mTLS"],
     ["mutual tls", "mTLS"],
     ["keycloak", "Keycloak"],
-    ["opa", "OPA Rego"],
-    ["openfga", "OpenFGA"],
+    ["ai governance", "AI Governance"],
     ["zero trust", "Zero Trust"],
     ["langgraph", "LangGraph"],
     ["multi-agent", "Multi-Agent Systems"],
@@ -25,15 +35,23 @@ function inferTags(slug: string, title: string, markdown: string): string[] {
     ["kubernetes", "Kubernetes"],
     ["docker", "Docker"],
     ["identity", "Identity Governance"],
-    ["authorization", "Authorization"],
   ];
 
   const tags: string[] = [];
+  // Prioritize matches in slug + title first so series intro mentions don't overshadow topic tags
   for (const [needle, label] of candidates) {
-    if (haystack.includes(needle) && !tags.includes(label)) {
+    if (primary.includes(needle) && !tags.includes(label)) {
       tags.push(label);
     }
-    if (tags.length >= 5) break;
+    if (tags.length >= 4) break;
+  }
+  if (tags.length < 4) {
+    for (const [needle, label] of candidates) {
+      if (secondary.includes(needle) && !tags.includes(label)) {
+        tags.push(label);
+      }
+      if (tags.length >= 4) break;
+    }
   }
 
   return tags.length > 0 ? tags : ["AI Engineering", "Architecture"];
